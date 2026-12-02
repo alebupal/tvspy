@@ -1,0 +1,10 @@
+.git
+.github
+node_modules
+tvspy-backend/node_modules
+tvspy-frontend/node_modules
+tvspy-frontend/dist
+tvspy-backend/src/database/file/*.db
+screenshoot
+*.log
+.DS_Store

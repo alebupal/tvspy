@@ -1,11 +1,11 @@
-# Etapa 1: Construcción del frontend
-FROM node:20.16.0-bookworm AS build-frontend
+# Etapa 1: Construcción del frontend (en arquitectura nativa del runner, salida estática)
+FROM --platform=$BUILDPLATFORM node:20.16.0-bookworm AS build-frontend
 
 WORKDIR /app/frontend
 
 # Copia los archivos de configuración y el código del frontend
 COPY tvspy-frontend/package*.json ./
-RUN npm install
+RUN npm ci
 COPY tvspy-frontend/ ./
 RUN npm run build
 
@@ -16,14 +16,14 @@ WORKDIR /app/backend
 
 # Copia los archivos de configuración y el código del backend
 COPY tvspy-backend/package*.json ./
-RUN npm install
+RUN npm ci --omit=dev
 COPY tvspy-backend/ ./
 
 # Etapa 3: Imagen final con Nginx y Node.js
-FROM node:20.16.0-bookworm AS final
+FROM node:20.16.0-bookworm-slim AS final
 
-# Instalar Nginx
-RUN apt update && apt install -y nginx && apt clean
+# Instalar Nginx sin paquetes recomendados ni caché apt
+RUN apt-get update && apt-get install -y --no-install-recommends nginx && rm -rf /var/lib/apt/lists/*
 
 # Crear el usuario nginx para evitar errores
 RUN useradd -r -u 101 nginx
