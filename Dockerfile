@@ -16,7 +16,7 @@ WORKDIR /app/backend
 
 # Copia los archivos de configuración y el código del backend
 COPY tvspy-backend/package*.json ./
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev --build-from-source
 COPY tvspy-backend/ ./
 
 # Etapa 3: Imagen final con Nginx y Node.js
