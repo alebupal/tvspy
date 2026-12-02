@@ -5,7 +5,7 @@
 - **Security Policy (`SECURITY.md`)**:
   - Added `SECURITY.md` with supported versions (`3.2.x`), private vulnerability reporting instructions via GitHub Security Advisories, response timeline, security architecture highlights, and self-hosting recommendations.
 - **Dependency & Vulnerability Fixes**:
-  - **Backend (`tvspy-backend`)**: Updated `ws` (`^8.23.1`), `minimatch` (`^11.0.10`), and `tar` (`^8.0.5`) overrides to resolve all reported high-severity vulnerabilities (`npm audit`: 0 vulnerabilities).
+  - **Backend (`tvspy-backend`)**: Updated `ws` (`^8.23.1`), `sqlite3` (`^6.0.1`, removing legacy `node-gyp@8.4.1` for `linux/arm/v7` Docker builds), `minimatch` (`^11.0.10`), and `tar` (`^8.0.5`) overrides to resolve all reported high-severity vulnerabilities (`npm audit`: 0 vulnerabilities).
   - **Frontend (`tvspy-frontend`)**: Upgraded `i18next` (`^27.2.10`) and `react-i18next` (`^18.0.3`) to resolve the `deepExtend` DoS advisory (`npm audit`: 0 vulnerabilities).
 - **Security & Stability Hardening**:
   - **HTTP Security Headers**: Added `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy` in `nginx.conf` (with `server_tokens off`), plus `app.disable('x-powered-by')` and security headers in the Express backend.
