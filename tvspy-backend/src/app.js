@@ -5,6 +5,7 @@ const cors = require('cors');
 // Inicializar servicios y base de datos
 require('./database/database');
 const tvheadendService = require('./services/tvheadendService');
+const versionService = require('./services/versionService');
 const wsServer = require('./websocket/wsServer');
 
 // Rutas
@@ -18,8 +19,16 @@ const systemRoutes = require('./routes/systemRoutes');
 const app = express();
 const port = process.env.PORT || 3001;
 
+app.disable('x-powered-by');
+
 // Middlewares
 app.use(cors());
+app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+});
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -50,9 +59,10 @@ wsServer.init(server);
 tvheadendService.init();
 
 // Iniciar servidor
+const appVersion = versionService.getLocalVersion();
 server.listen(port, () => {
     console.log(`=================================`);
-    console.log(` TVSPY Backend v3.2.4 Activo`);
+    console.log(` TVSPY Backend v${appVersion} Activo`);
     console.log(` HTTP API: http://localhost:${port}/api`);
     console.log(` WebSocket: ws://localhost:${port}/ws`);
     console.log(`=================================`);
@@ -62,9 +72,15 @@ server.listen(port, () => {
 const handleShutdown = () => {
     console.log('Cerrando servidor TVSPY...');
     wsServer.destroy();
+    const forceExitTimer = setTimeout(() => process.exit(0), 5000);
+    forceExitTimer.unref();
     server.close(() => {
+        clearTimeout(forceExitTimer);
         process.exit(0);
     });
+    if (typeof server.closeAllConnections === 'function') {
+        server.closeAllConnections();
+    }
 };
 
 process.on('SIGTERM', handleShutdown);

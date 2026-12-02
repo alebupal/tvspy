@@ -1,6 +1,6 @@
 {
   "name": "tvspy",
-  "version": "3.2.4",
+  "version": "3.2.5",
   "description": "TVSPY - Web Application to Monitor TVHeadend in Real Time",
   "private": true,
   "scripts": {
@@ -29,4 +29,3 @@
     "concurrently": "^9.1.2"
   }
 }
-

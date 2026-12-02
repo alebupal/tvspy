@@ -1,5 +1,17 @@
 # Changelog TVSPY
 
+## [3.2.5] - 2026-12-02
+
+- **Política de Seguridad (`SECURITY.md`)**:
+  - Añadido el archivo `SECURITY.md` con las versiones soportadas (`3.2.x`), el canal privado de reporte mediante GitHub Security Advisories, tiempos de respuesta, resumen de controles de seguridad y recomendaciones para despliegue self-hosted.
+- **Resolución de Vulnerabilidades en Dependencias**:
+  - **Backend (`tvspy-backend`)**: Actualizados `ws` (`^8.23.1`), `minimatch` (`^11.0.10`) y el override de `tar` (`^8.0.5`) para resolver todas las vulnerabilidades de severidad alta (`npm audit`: 0 vulnerabilidades).
+  - **Frontend (`tvspy-frontend`)**: Actualizados `i18next` (`^27.2.10`) y `react-i18next` (`^18.0.3`) para corregir la vulnerabilidad de DoS en `deepExtend` (`npm audit`: 0 vulnerabilidades).
+- **Endurecimiento de Seguridad y Estabilidad**:
+  - **Cabeceras de Seguridad HTTP**: Añadidas `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin` y `Permissions-Policy` en `nginx.conf` (junto con `server_tokens off`), además de `app.disable('x-powered-by')` y cabeceras defensivas en Express.
+  - **Validación en GeoIP y Webhooks**: Validación estricta de IPs con `net.isIP`, caché limitada a 1.000 entradas y detección de rangos IPv6 locales (ULA/link-local) en `geoIpService`; validación de esquema `http:`/`https:` y saneado seguro de mensajes en `webhookService`.
+  - **Mejoras en API y Ciclo de Vida**: Rechazo explícito de arrays en `configController.updateMultiple`, lectura dinámica de la versión en el banner de arranque desde `versionService`, y cierre limpio de conexiones con timeout de seguridad de 5 segundos en `app.js`.
+
 ## [3.2.4] - 2026-11-08
 
 - **Corrección en Detención de Emisiones ("Kill Stream")**:

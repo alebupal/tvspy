@@ -62,7 +62,7 @@ class ConfigController {
     async updateMultiple(req, res) {
         try {
             const settings = req.body; // { key: val, ... }
-            if (typeof settings !== 'object' || settings === null) {
+            if (typeof settings !== 'object' || settings === null || Array.isArray(settings)) {
                 return res.status(400).json({ error: 'El cuerpo debe ser un objeto con pares clave-valor' });
             }
 

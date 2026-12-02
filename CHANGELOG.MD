@@ -1,5 +1,17 @@
 # Changelog TVSPY
 
+## [3.2.5] - 2026-12-02
+
+- **Security Policy (`SECURITY.md`)**:
+  - Added `SECURITY.md` with supported versions (`3.2.x`), private vulnerability reporting instructions via GitHub Security Advisories, response timeline, security architecture highlights, and self-hosting recommendations.
+- **Dependency & Vulnerability Fixes**:
+  - **Backend (`tvspy-backend`)**: Updated `ws` (`^8.23.1`), `minimatch` (`^11.0.10`), and `tar` (`^8.0.5`) overrides to resolve all reported high-severity vulnerabilities (`npm audit`: 0 vulnerabilities).
+  - **Frontend (`tvspy-frontend`)**: Upgraded `i18next` (`^27.2.10`) and `react-i18next` (`^18.0.3`) to resolve the `deepExtend` DoS advisory (`npm audit`: 0 vulnerabilities).
+- **Security & Stability Hardening**:
+  - **HTTP Security Headers**: Added `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy` in `nginx.conf` (with `server_tokens off`), plus `app.disable('x-powered-by')` and security headers in the Express backend.
+  - **GeoIP & Webhook Validation**: Validated IP addresses with `net.isIP` and added bounded FIFO caching (1,000 entries) plus IPv6 ULA/link-local detection in `geoIpService`; validated `http:`/`https:` webhook URLs and safe string handling in `webhookService`.
+  - **API & Lifecycle Improvements**: Rejected array payloads in `configController.updateMultiple`, read backend startup version dynamically from `versionService`, and added graceful shutdown connection cleanup with a 5-second safety timeout in `app.js`.
+
 ## [3.2.4] - 2026-11-08
 
 - **Fix Kill Stream / Disconnect Playback (`/api/connections/cancel`)**:
